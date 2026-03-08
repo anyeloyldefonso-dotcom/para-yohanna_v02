@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Yohanna - Especial</title>
+    <style>
+        /* Pantalla de Bloqueo */
+        #bloqueo {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #B19CD9; z-index: 9999; display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+            color: white; font-family: 'Arial', sans-serif;
+        }
+        .input-clave { padding: 12px; border-radius: 8px; border: none; margin-top: 15px; text-align: center; font-size: 16px; width: 200px; }
+        .btn-entrar { padding: 12px 25px; margin-top: 15px; background: #5E35B1; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        
+        /* Carta */
+        #contenido-carta { display: none; }
+        body { 
+            background: linear-gradient(180deg, #DCD0FF 0%, #B19CD9 100%); 
+            font-family: 'Georgia', serif; margin: 0; 
+            display: flex; flex-direction: column; align-items: center; 
+            min-height: 100vh;
+        }
+
+        .corazones-background {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; 
+        }
+
+        .corazon-flotante {
+            position: absolute; width: 20px; height: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            transform: rotate(-45deg);
+            animation: flotarCorazon 8s infinite linear;
+            bottom: -50px;
+        }
+
+        .corazon-flotante::before, .corazon-flotante::after {
+            content: ""; position: absolute; width: 20px; height: 20px;
+            background-color: inherit; border-radius: 50%;
+        }
+        .corazon-flotante::before { top: -10px; left: 0; }
+        .corazon-flotante::after { left: 10px; top: 0; }
+
+        @keyframes flotarCorazon {
+            0% { transform: rotate(-45deg) translateY(0) scale(0.5); opacity: 0; }
+            100% { transform: rotate(-45deg) translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        .carta { 
+            background-color: #fdfdfd; width: 85%; max-width: 450px; 
+            padding: 45px; border-radius: 12px; margin: 60px 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2); 
+            z-index: 10; position: relative;
+        }
+
+        .ramo-img { image-rendering: pixelated; width: 160px; display: block; margin: 0 auto 25px; }
+        h1 { color: #5E35B1; text-align: center; text-transform: uppercase; font-size: 22px; margin-bottom: 30px; letter-spacing: 2px; }
+        .contenido { color: #333; font-size: 18px; line-height: 1.8; text-align: left; }
+        strong { color: #5E35B1; }
+        
+        .firma-contenedor { margin-top: 40px; text-align: right; }
+        .nombre-firma { font-size: 22px; color: #5E35B1; font-weight: bold; font-style: italic; margin-bottom: 5px; }
+        .corazon-firma { width: 45px; image-rendering: pixelated; }
+
+        .corazon-flotante:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .corazon-flotante:nth-child(2) { left: 40%; animation-delay: 2s; }
+        .corazon-flotante:nth-child(3) { left: 70%; animation-delay: 4s; }
+    </style>
+</head>
+<body>
+
+    <div id="bloqueo">
+        <h2 style="text-align: center;">Olá Yohanna,<br>digite a senha para entrar</h2>
+        <input type="password" id="password" class="input-clave" placeholder="Quem te enviou?">
+        <button class="btn-entrar" onclick="verificar()">Abrir Carta</button>
+    </div>
+
+    <div id="contenido-carta">
+        <div class="corazones-background">
+            <div class="corazon-flotante"></div>
+            <div class="corazon-flotante"></div>
+            <div class="corazon-flotante"></div>
+        </div>
+
+        <div class="carta">
+            <img src="ramo.png" alt="Ramo" class="ramo-img">
+            <h1>Feliz Dia da Mulher</h1>
+            
+            <div class="contenido">
+                <p>Meu amor, <strong>Yohanna</strong>:</p>
+                <p>Hoje quero te agradecer simplesmente por existir e por estar na minha vida. Você não tem ideia do quanto valorizo cada momento ao seu lado e o quão sortudo me sinto por compartilhar este caminho com você.</p>
+                <p>Admiro profundamente a sua força, a sua inteligência e o quão <strong>linda você é</strong>, tanto por fora quanto por essa luz incrível que você tem por dentro.</p>
+                <p>Sei que você vai realizar cada um dos seus sonhos, e eu estarei aqui para celebrá-los e te apoiar em tudo o que você se propuser a fazer.</p>
+                <p>Você é maravilhosa, nunca se esqueça disso.</p>
+            </div>
+
+            <div class="firma-contenedor">
+                <p style="margin: 0; color: #555;">Com amor,</p>
+                <p class="nombre-firma">Elo</p>
+                <img src="corazon-firma.png" alt="Coração" class="corazon-firma">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function verificar() {
+            var pass = document.getElementById("password").value;
+            if (pass.toLowerCase() === "elo") {
+                document.getElementById("bloqueo").style.display = "none";
+                document.getElementById("contenido-carta").style.display = "flex";
+                window.scrollTo(0, 0);
+            } else {
+                alert("Senha incorreta. Dica: É o nome de quem te ama.");
+            }
+        }
+    </script>
+</body>
+</html>
